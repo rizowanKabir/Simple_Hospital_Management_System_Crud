@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Department Management</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    .no-data {
+      text-align: center;
+      font-style: italic;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Department Management</h1>
+
+<!-- ===== FORM ===== -->
+<form method="POST">
+  {% csrf_token %}
+
+  <label>Department Name</label>
+  <input type="text" name="name" placeholder="Enter department name" required>
+
+  <label>Description</label>
+  <textarea name="Description" rows="4" placeholder="Department description"></textarea>
+
+  <button type="submit">Add Department</button>
+</form>
+
+<!-- ===== TABLE ===== -->
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Department Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% if department_data %}
+      {% for i in department_data %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.department_name }}</td>
+          <td>{{ i.department_location }}</td>
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td colspan="3" class="no-data">No departments added yet.</td>
+      </tr>
+    {% endif %}
+  </tbody>
+</table>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient Management</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    label { display: block; margin-top: 10px; }
+    input, select { width: 300px; padding: 6px; }
+    table { border-collapse: collapse; margin-top: 30px; width: 100%; max-width: 900px; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+<h1>Patient Registration</h1>
+
+<!-- ===== Patient Registration Form ===== -->
+<form method="POST">
+  {% csrf_token %}
+
+  <label>Patient Name</label>
+  <input type="text" name="patient_name" required>
+
+  <label>Doctor</label>
+  <select name="doctor_id" required>
+    <option value="" disabled selected>Select Doctor</option>
+    {% for i in doctor_data %}
+      <option value="{{ i.id }}">{{ i.doctor_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Address</label>
+  <input type="text" name="address" required>
+
+  <label>Phone</label>
+  <input type="text" name="phone" required>
+
+  <label>Gender</label>
+  <select name="gender" required>
+    <option value="" disabled selected>Select gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <label>Age</label>
+  <input type="number" name="age" required>
+
+  <br><br>
+  <button type="submit">Register Patient</button>
+</form>
+
+<!-- ===== Patient List ===== -->
+<h2>Patient List</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Patient Name</th>
+      <th>Doctor</th>
+      <th>Phone</th>
+      <th>Gender</th>
+      <th>Age</th>
+      <th>Address</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for i in patient_data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.patient_name }}</td>
+      <td>{{ i.doctor.doctor_name }}</td>
+      <td>{{ i.phone }}</td>
+      <td>{{ i.gender }}</td>
+      <td>{{ i.age }}</td>
+      <td>{{ i.address }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="7">No patients registered yet</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</body>
+</html>
+{% endblock %}
